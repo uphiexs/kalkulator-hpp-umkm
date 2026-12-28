@@ -3,1914 +3,813 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator HPP &amp; Harga Jual UMKM — Tsalits Digital Store</title>
+  <title>Kalkulator HPP & Harga Jual UMKM | Tsalits Digital Store</title>
   <style>
-    /* =====================================================================
-       DESIGN TOKENS & THEME (Dark-Mode Glassmorphism: Emerald & Gold)
-       ===================================================================== */
     :root {
-      --bg-base: #06130e;
-      --bg-deep: #040d09;
-      --surface: rgba(13, 31, 24, 0.72);
-      --surface-elevated: rgba(18, 42, 33, 0.82);
-      --surface-input: rgba(5, 18, 13, 0.85);
-      --border: rgba(52, 211, 153, 0.18);
-      --border-strong: rgba(52, 211, 153, 0.36);
-      --border-gold: rgba(217, 179, 89, 0.38);
-
-      --emerald: #10b981;
-      --emerald-light: #34d399;
-      --emerald-dark: #059669;
+      --bg: #071913;
+      --bg-card: #0e2a20;
+      --bg-card-2: #123529;
+      --border: #1f4f3e;
+      --text: #eef7f3;
+      --muted: #9bc0b1;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
       --gold: #eab308;
-      --gold-soft: #f5d061;
-      --gold-muted: #d9b359;
-
-      --text-main: #f0fdf4;
-      --text-secondary: #a7c4b8;
-      --text-muted: #6e8f81;
-
-      --danger: #f87171;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --danger-border: rgba(248, 113, 113, 0.35);
-
-      --warn: #fbbf24;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --warn-border: rgba(251, 191, 36, 0.35);
-
-      --safe: #34d399;
-      --safe-bg: rgba(16, 185, 129, 0.14);
-      --safe-border: rgba(52, 211, 153, 0.38);
-
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-glass: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --input-bg: #092018;
+      --radius: 14px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.18), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(217, 179, 89, 0.14), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.12), transparent 45%);
-      background-attachment: fixed;
-      color: var(--text-main);
+      background: radial-gradient(circle at top right, #123b2c 0%, var(--bg) 55%);
+      color: var(--text);
       min-height: 100vh;
+      padding: 18px;
       line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
-
-    /* =====================================================================
-       LAYOUT CONTAINER
-       ===================================================================== */
-    .app-wrapper {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 18px 16px 48px;
-    }
-
-    /* =====================================================================
-       HEADER & BRANDING
-       ===================================================================== */
-    .app-header {
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0d2b20, #164434);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 14px;
-      padding: 18px 22px;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-glass);
       margin-bottom: 18px;
     }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #0d9488);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #052e16;
     }
-
-    .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #059669 0%, #047857 55%, #b48a2c 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
-      flex-shrink: 0;
+    h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; }
+    .subtitle { font-size: 0.88rem; color: var(--muted); }
+    .badge {
+      background: rgba(234, 179, 8, 0.16); color: #fde047;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      margin-left: 6px;
     }
-
-    .brand-title {
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #f0fdf4, #a7f3d0, #f5d061);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .brand-subtitle {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .store-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      background: rgba(217, 179, 89, 0.14);
-      border: 1px solid var(--border-gold);
-    }
-
-    .header-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .meta-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
+    .pill-info {
+      font-size: 0.8rem; color: var(--muted);
+      background: rgba(0,0,0,0.22); padding: 8px 14px; border-radius: 999px;
       border: 1px solid var(--border);
-      white-space: nowrap;
     }
 
-    /* =====================================================================
-       NAVIGATION TABS (SPA)
-       ===================================================================== */
-    .tab-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      background: var(--bg-card); padding: 8px; border-radius: var(--radius);
+      border: 1px solid var(--border); margin-bottom: 18px;
     }
-
     .tab-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
+      border: none; background: transparent; color: var(--muted);
+      padding: 12px 14px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-
-    .tab-btn:hover {
-      color: var(--text-main);
-      background: rgba(52, 211, 153, 0.08);
-    }
-
     .tab-btn.active {
-      color: #04130d;
-      background: linear-gradient(135deg, var(--emerald-light) 0%, var(--emerald) 60%, var(--gold-muted) 140%);
-      border-color: rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
-      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), #10b981);
+      color: #052e16;
     }
-
     .tab-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: rgba(0, 0, 0, 0.25);
-      color: inherit;
+      background: rgba(0,0,0,0.25); color: inherit; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem;
     }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .tab-panel {
-      display: none;
-      animation: fadeIn 0.28s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================================
-       GLASS CARDS & GRID
-       ===================================================================== */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .grid-2-equal {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-glass);
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
     }
+    .card h2 { font-size: 1.05rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .card .desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
 
-    .card + .card {
-      margin-top: 18px;
+    /* Form Controls */
+    .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select {
+      width: 100%; background: var(--input-bg); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.92rem;
+      outline: none; transition: 0.2s;
     }
+    input:focus, select:focus { border-color: var(--primary); }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.14);
-    }
-
-    .card-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-desc {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    /* =====================================================================
-       FORM CONTROLS
-       ===================================================================== */
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      gap: 6px;
-    }
-
-    .label-hint {
-      font-size: 0.72rem;
-      color: var(--gold-soft);
-      font-weight: 500;
-    }
-
-    .form-control,
-    .form-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      background: var(--surface-input);
-      color: var(--text-main);
-      font-size: 0.92rem;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .form-control::placeholder {
-      color: var(--text-muted);
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-      border-color: var(--emerald-light);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-    }
-
-    .input-group {
-      display: flex;
-      align-items: stretch;
-    }
-
-    .input-addon {
-      display: inline-flex;
-      align-items: center;
-      padding: 0 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.22);
-      color: var(--emerald-light);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .input-addon.left {
-      border-right: none;
-      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
-    }
-
-    .input-addon.right {
-      border-left: none;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    }
-
-    .input-group .form-control.has-left {
-      border-top-left-radius: 0;
-      border-bottom-left-radius: 0;
-    }
-
-    .input-group .form-control.has-right {
-      border-top-right-radius: 0;
-      border-bottom-right-radius: 0;
-    }
-
-    /* Segmented toggle */
-    .segmented {
-      display: inline-flex;
-      background: var(--surface-input);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .segmented button.active {
-      background: var(--emerald);
-      color: #04130d;
-    }
-
-    /* =====================================================================
-       BUTTONS
-       ===================================================================== */
+    /* Buttons */
     .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
+      border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700;
+      font-size: 0.85rem; cursor: pointer; transition: 0.2s; display: inline-flex;
+      align-items: center; gap: 6px;
     }
+    .btn-primary { background: var(--primary); color: #052e16; }
+    .btn-primary:hover { background: var(--primary-dark); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-gold { background: var(--gold); color: #1c1917; }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald-light), var(--emerald-dark));
-      color: #03150e;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.3);
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th {
+      text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--border);
     }
+    td { padding: 8px; border-bottom: 1px solid rgba(31,79,62,0.55); vertical-align: middle; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
+    /* KPI Summary */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--bg-card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
     }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold-muted));
-      color: #1f1603;
-      box-shadow: 0 6px 18px rgba(217, 179, 89, 0.25);
+    .kpi .k-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi .k-val { font-size: 1.45rem; font-weight: 800; margin-top: 4px; color: #fff; }
+    .kpi .k-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .kpi.highlight { border-color: var(--primary); background: rgba(34,197,94,0.12); }
+    .kpi.highlight .k-val { color: #86efac; }
+    .summary-row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px dashed rgba(31,79,62,0.7); font-size: 0.88rem;
     }
+    .summary-row:last-child { border-bottom: none; }
 
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+    /* Top 3 Contributors */
+    .top3-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .top3-item {
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
     }
+    .top3-head { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    .bar-track { height: 8px; background: #14362a; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--primary)); border-radius: 999px; }
 
-    .btn-outline {
-      background: rgba(16, 185, 129, 0.08);
-      border-color: var(--border-strong);
-      color: var(--emerald-light);
+    /* Status badge */
+    .status {
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
     }
-
-    .btn-outline:hover {
-      background: rgba(16, 185, 129, 0.16);
-    }
-
-    .btn-danger-soft {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-      color: var(--danger);
-      padding: 7px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-danger-soft:hover {
-      background: rgba(239, 68, 68, 0.25);
-    }
-
-    .btn-block {
-      width: 100%;
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.78rem;
-    }
-
-    /* =====================================================================
-       PLATFORM PRESET CHIPS
-       ===================================================================== */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-input);
-      color: var(--text-secondary);
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .preset-btn span.pct {
-      font-size: 0.68rem;
-      font-weight: 500;
-      opacity: 0.85;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-main);
-    }
-
-    .preset-btn.active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(217, 179, 89, 0.16));
-      border-color: var(--gold-muted);
-      color: var(--gold-soft);
-      box-shadow: 0 0 0 1px rgba(217, 179, 89, 0.25);
-    }
-
-    /* =====================================================================
-       TABLES
-       ===================================================================== */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(52, 211, 153, 0.16);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 560px;
-    }
-
-    thead th {
-      background: rgba(5, 22, 16, 0.92);
-      color: var(--emerald-light);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 11px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 10px 12px;
-      font-size: 0.86rem;
-      border-bottom: 1px solid rgba(52, 211, 153, 0.09);
-      vertical-align: middle;
-    }
-
-    tbody tr:hover {
-      background: rgba(52, 211, 153, 0.04);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .text-right { text-align: right; }
-    .text-center { text-align: center; }
-    .font-bold { font-weight: 700; }
-    .text-emerald { color: var(--emerald-light); }
-    .text-gold { color: var(--gold-soft); }
-    .text-danger { color: var(--danger); }
-    .text-warn { color: var(--warn); }
-    .text-muted { color: var(--text-muted); }
-
-    /* =====================================================================
-       KPI CARDS & BREAKDOWN
-       ===================================================================== */
-    .kpi-card {
-      background: linear-gradient(145deg, rgba(16, 42, 32, 0.9), rgba(7, 22, 16, 0.92));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card.gold {
-      border-color: var(--border-gold);
-      background: linear-gradient(145deg, rgba(39, 34, 15, 0.65), rgba(8, 22, 16, 0.94));
-    }
-
-    .kpi-card.highlight {
-      border-color: var(--emerald-light);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.16);
-    }
-
-    .kpi-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: clamp(1.25rem, 2.5vw, 1.7rem);
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-      word-break: break-word;
-    }
-
-    .kpi-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-    }
-
-    .status-safe {
-      background: var(--safe-bg);
-      color: var(--safe);
-      border: 1px solid var(--safe-border);
-    }
-
-    .status-warn {
-      background: var(--warn-bg);
-      color: var(--warn);
-      border: 1px solid var(--warn-border);
-    }
-
-    .status-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-    }
-
-    .breakdown-list {
-      list-style: none;
-      margin-top: 12px;
-    }
-
-    .breakdown-list li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 0;
-      font-size: 0.86rem;
-      border-bottom: 1px dashed rgba(52, 211, 153, 0.14);
-      gap: 10px;
-    }
-
-    .breakdown-list li:last-child {
-      border-bottom: none;
-    }
-
-    .breakdown-list li.total-row {
-      border-top: 1px solid var(--border-strong);
-      border-bottom: none;
-      margin-top: 6px;
-      padding-top: 12px;
-      font-weight: 800;
-      font-size: 0.96rem;
-      color: var(--gold-soft);
-    }
-
-    /* Info Box / Tooltip Card */
-    .info-box {
-      background: rgba(217, 179, 89, 0.08);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      font-size: 0.8rem;
-      color: #f3e4b2;
-      margin-top: 14px;
-      line-height: 1.55;
-    }
-
-    .info-box strong {
-      color: var(--gold-soft);
-    }
-
-    /* Action Bar */
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-    }
-
-    .empty-state .icon {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      opacity: 0.7;
-    }
-
-    /* Toast Notification (menggantikan alert) */
-    .toast-container {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 340px;
-    }
+    .status-ok { background: rgba(34,197,94,0.18); color: #86efac; }
+    .status-warn { background: rgba(245,158,11,0.18); color: #fde68a; }
+    .status-bad { background: rgba(239,68,68,0.2); color: #fca5a5; }
 
     .toast {
-      background: rgba(8, 28, 20, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--emerald-light);
-      color: var(--text-main);
-      padding: 12px 16px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      font-size: 0.84rem;
-      font-weight: 600;
-      animation: slideIn 0.25s ease;
+      position: fixed; bottom: 20px; right: 20px; background: #14532d; color: #fff;
+      border: 1px solid var(--primary); padding: 12px 18px; border-radius: 12px;
+      font-size: 0.88rem; font-weight: 600; display: none; z-index: 99;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
+    .toast.show { display: block; }
 
-    .toast.error {
-      border-left-color: var(--danger);
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
     }
-
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(20px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-
-    /* Footer */
-    .app-footer {
-      margin-top: 28px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      padding: 12px;
-    }
-
-    /* =====================================================================
-       RESPONSIVE BREAKPOINTS
-       ===================================================================== */
-    @media (max-width: 960px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .preset-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .app-wrapper {
-        padding: 12px 10px 40px;
-      }
-      .app-header {
-        padding: 14px 16px;
-      }
-      .tab-nav {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-      .grid-2-equal,
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .preset-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .card {
-        padding: 15px;
-      }
-      .action-row .btn {
-        flex: 1 1 100%;
-      }
-    }
-
-    /* =====================================================================
-       PRINT STYLESHEET (Export PDF via window.print())
-       ===================================================================== */
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #111827 !important;
-      }
-      .app-wrapper {
-        max-width: 100%;
-        padding: 0;
-      }
-      .tab-nav,
-      .action-row,
-      .preset-grid,
-      .no-print,
-      .toast-container {
-        display: none !important;
-      }
-      .app-header,
-      .card,
-      .kpi-card {
-        background: #ffffff !important;
-        color: #111827 !important;
-        border: 1px solid #d1d5db !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        break-inside: avoid;
-      }
-      .brand-title {
-        -webkit-text-fill-color: #065f46 !important;
-        color: #065f46 !important;
-      }
-      .kpi-value,
-      .card-title,
-      .breakdown-list li,
-      td, th {
-        color: #111827 !important;
-      }
-      thead th {
-        background: #f3f4f6 !important;
-        color: #065f46 !important;
-      }
-      .info-box {
-        background: #fefce8 !important;
-        color: #713f12 !important;
-        border-color: #eab308 !important;
-      }
-      .tab-panel {
-        display: none !important;
-      }
-      .tab-panel.active {
-        display: block !important;
-      }
+      body { background: #fff; color: #000; padding: 0; }
+      header, .tabs, .no-print { display: none !important; }
+      .card { border: 1px solid #ccc; background: #fff; color: #000; }
+      .tab-panel { display: block !important; }
     }
   </style>
 </head>
 <body>
-  <div class="app-wrapper">
-    <!-- HEADER -->
-    <header class="app-header">
-      <div class="brand-group">
-        <div class="brand-logo">TS</div>
-        <div>
-          <h1 class="brand-title">Kalkulator HPP &amp; Harga Jual UMKM</h1>
-          <p class="brand-subtitle">
-            <span>Hitung modal, biaya admin marketplace, &amp; diskon tanpa takut rugi</span>
-            <span class="store-badge">★ Tsalits Digital Store</span>
-          </p>
-        </div>
+<div class="container">
+  <header>
+    <div class="brand">
+      <div class="logo">TS</div>
+      <div>
+        <h1>Kalkulator HPP & Harga Jual UMKM <span class="badge">v2.0</span></h1>
+        <div class="subtitle">Hitung modal, Top 3 biaya, Import CSV, & Export Laporan Excel • Tsalits Digital Store</div>
       </div>
-      <div class="header-meta no-print">
-        <span class="meta-pill">🔒 Data Tersimpan Lokal di Browser</span>
-      </div>
-    </header>
+    </div>
+    <div class="pill-info">🔒 Data Tersimpan Lokal di Browser</div>
+  </header>
 
-    <!-- SPA TAB NAVIGATION -->
-    <nav class="tab-nav no-print" aria-label="Navigasi Utama">
-      <button type="button" class="tab-btn active" data-tab="tab-hpp">
-        🧮 <span>1. Kalkulator HPP</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-harga">
-        🏷️ <span>2. Harga Jual &amp; Marketplace</span>
-      </button>
-      <button type="button" class="tab-btn" data-tab="tab-daftar">
-        📦 <span>3. Daftar Produk</span>
-        <span class="tab-count" id="savedCountBadge">0</span>
-      </button>
-    </nav>
+  <nav class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab(1)">1. Kalkulator HPP</button>
+    <button class="tab-btn" onclick="switchTab(2)">2. Harga Jual & Marketplace</button>
+    <button class="tab-btn" onclick="switchTab(3)">3. Daftar Produk <span class="tab-count" id="savedCount">0</span></button>
+  </nav>
 
-    <!-- =================================================================
-         TAB 1: KALKULATOR HPP (MODAL PRODUK)
-         ================================================================= -->
-    <section id="tab-hpp" class="tab-panel active">
-      <div class="grid-2">
-        <!-- Kolom Kiri: Input Modal -->
-        <div>
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">📋 Informasi Produk &amp; Batch</h2>
-                <p class="card-desc">Masukkan nama produk dan jumlah hasil produksi dalam 1 kali masak/buat (batch).</p>
-              </div>
-            </div>
-            <div class="grid-2-equal">
-              <div class="form-group">
-                <label class="form-label" for="hppNamaProduk">Nama Produk</label>
-                <input type="text" id="hppNamaProduk" class="form-control" placeholder="Contoh: Rice Bowl Ayam Teriyaki" value="Rice Bowl Ayam Teriyaki" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="hppJumlahBatch">Jumlah Hasil Produksi / Batch</label>
-                <div class="input-group">
-                  <input type="number" id="hppJumlahBatch" class="form-control has-right" min="1" step="1" value="20" />
-                  <span class="input-addon right">pcs / porsi</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tabel Dinamis Bahan Baku -->
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">🥗 Bahan Baku / Komponen Modal</h2>
-                <p class="card-desc">Total harga beli bahan yang terpakai untuk 1 batch produksi.</p>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnTambahBahan">+ Tambah Baris</button>
-            </div>
-            <div class="table-responsive">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width: 34%;">Nama Bahan</th>
-                    <th style="width: 24%;">Harga Beli Satuan (Rp)</th>
-                    <th style="width: 16%;">Jumlah</th>
-                    <th style="width: 18%;" class="text-right">Subtotal</th>
-                    <th style="width: 8%;" class="text-center">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="bahanTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Kemasan & Tenaga Kerja -->
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">📦 Kemasan &amp; Biaya Operasional</h2>
-                <p class="card-desc">Jangan lupa hitung kemasan, stiker, gas, listrik, dan tenaga kerja.</p>
-              </div>
-            </div>
-            <div class="grid-2-equal">
-              <div class="form-group">
-                <label class="form-label" for="hppKemasanPerPcs">Biaya Kemasan / Packaging (per pcs)</label>
-                <div class="input-group">
-                  <span class="input-addon left">Rp</span>
-                  <input type="number" id="hppKemasanPerPcs" class="form-control has-left" min="0" step="100" value="1500" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="hppOperasional">
-                  <span>Tenaga Kerja &amp; Operasional</span>
-                  <span class="segmented" id="opsModeToggle">
-                    <button type="button" data-mode="batch" class="active">Per Batch</button>
-                    <button type="button" data-mode="pcs">Per Pcs</button>
-                  </span>
-                </label>
-                <div class="input-group">
-                  <span class="input-addon left">Rp</span>
-                  <input type="number" id="hppOperasional" class="form-control has-left" min="0" step="500" value="50000" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kolom Kanan: Ringkasan HPP -->
-        <div>
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">💰 Ringkasan Modal (HPP)</h2>
-                <p class="card-desc">Otomatis terhitung setiap kali kamu mengubah angka.</p>
-              </div>
-            </div>
-
-            <div class="grid-2-equal" style="margin-bottom: 12px;">
-              <div class="kpi-card">
-                <div class="kpi-label">Total Modal Batch</div>
-                <div class="kpi-value text-emerald" id="outTotalModalBatch">Rp 0</div>
-                <div class="kpi-sub" id="outBatchDesc">Untuk 20 pcs / porsi</div>
-              </div>
-              <div class="kpi-card gold highlight">
-                <div class="kpi-label">HPP per Pcs / Porsi</div>
-                <div class="kpi-value text-gold" id="outHppPerPcs">Rp 0</div>
-                <div class="kpi-sub">Modal dasar produksi</div>
-              </div>
-            </div>
-
-            <ul class="breakdown-list">
-              <li>
-                <span>Total Bahan Baku (1 Batch)</span>
-                <span class="font-bold" id="outTotalBahan">Rp 0</span>
-              </li>
-              <li>
-                <span>Total Kemasan (1 Batch)</span>
-                <span class="font-bold" id="outTotalKemasan">Rp 0</span>
-              </li>
-              <li>
-                <span>Tenaga Kerja &amp; Operasional</span>
-                <span class="font-bold" id="outTotalOps">Rp 0</span>
-              </li>
-              <li class="total-row">
-                <span>HPP per Pcs / Porsi</span>
-                <span id="outHppPerPcsRow">Rp 0</span>
-              </li>
-            </ul>
-
-            <div class="action-row">
-              <button type="button" class="btn btn-gold btn-block" id="btnGunakanHpp">
-                Gunakan HPP Ini ke Simulasi Harga Jual →
-              </button>
-            </div>
-
-            <div class="info-box">
-              <strong>Tips Seller UMKM:</strong> Pastikan bahan pelengkap kecil (minyak, garam, saus, kantong plastik, lakban, bensin belanja) tetap dimasukkan ke biaya operasional agar HPP benar-benar akurat.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         TAB 2: HARGA JUAL & SIMULASI MARKETPLACE
-         ================================================================= -->
-    <section id="tab-harga" class="tab-panel">
-      <!-- Pilihan Preset Platform -->
-      <div class="card no-print" style="margin-bottom: 18px;">
-        <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
-          <div>
-            <h2 class="card-title">🏪 Pilih Preset Platform Penjualan</h2>
-            <p class="card-desc">Persentase biaya admin otomatis terisi dan <strong>bisa diedit manual</strong> sesuai kategori toko kamu.</p>
-          </div>
-        </div>
-        <div class="preset-grid" id="platformPresets">
-          <button type="button" class="preset-btn active" data-platform="shopee">
-            <span>🛍️ Shopee</span>
-            <span class="pct">Admin ~6.5% + Layanan 4%</span>
-          </button>
-          <button type="button" class="preset-btn" data-platform="tiktok">
-            <span>🎵 TikTok Shop</span>
-            <span class="pct">Admin ~6.5% + Layanan 4%</span>
-          </button>
-          <button type="button" class="preset-btn" data-platform="gofood">
-            <span>🛵 GoFood</span>
-            <span class="pct">Komisi ~20% + Promo 5%</span>
-          </button>
-          <button type="button" class="preset-btn" data-platform="grabfood">
-            <span>🍔 GrabFood</span>
-            <span class="pct">Komisi ~20% + Promo 5%</span>
-          </button>
-          <button type="button" class="preset-btn" data-platform="offline">
-            <span>🏬 Offline / Custom</span>
-            <span class="pct">0% Biaya Marketplace</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Kolom Kiri: Input Harga & Potongan -->
+  <!-- TAB 1: KALKULATOR HPP -->
+  <section id="tab1" class="tab-panel active">
+    <div class="grid-2">
+      <div>
         <div class="card">
-          <div class="card-header">
+          <h2>📦 Informasi Produk & Batch</h2>
+          <p class="desc">Masukkan nama produk dan jumlah hasil produksi dalam 1 kali buat (batch).</p>
+          <div class="form-row">
             <div>
-              <h2 class="card-title">⚙️ Parameter Harga &amp; Potongan</h2>
-              <p class="card-desc">Rumus otomatis membagi dengan <code>(1 - total potongan% - target margin%)</code> agar untung tidak tergerus.</p>
+              <label for="prodName">Nama Produk</label>
+              <input id="prodName" type="text" value="Rice Bowl Ayam Teriyaki" oninput="recalc()" />
+            </div>
+            <div>
+              <label for="batchQty">Jumlah Hasil Produksi / Batch (pcs/porsi)</label>
+              <input id="batchQty" type="number" min="1" value="20" oninput="recalc()" />
             </div>
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="simNamaProduk">Nama Produk</label>
-            <input type="text" id="simNamaProduk" class="form-control" value="Rice Bowl Ayam Teriyaki" placeholder="Nama produk yang disimulasikan" />
-          </div>
-
-          <div class="grid-2-equal">
-            <div class="form-group">
-              <label class="form-label" for="simHpp">HPP per Pcs (Rp)</label>
-              <div class="input-group">
-                <span class="input-addon left">Rp</span>
-                <input type="number" id="simHpp" class="form-control has-left" min="0" step="100" value="12500" />
-              </div>
+          <div class="form-row">
+            <div>
+              <label for="packagingPerPcs">Biaya Kemasan per Pcs (Rp)</label>
+              <input id="packagingPerPcs" type="number" min="0" value="1500" oninput="recalc()" />
             </div>
-            <div class="form-group">
-              <label class="form-label" for="simPacking">Biaya Packing Tambahan (Rp)</label>
-              <div class="input-group">
-                <span class="input-addon left">Rp</span>
-                <input type="number" id="simPacking" class="form-control has-left" min="0" step="100" value="1000" />
-              </div>
+            <div>
+              <label for="opsCost">Tenaga Kerja & Operasional per Batch (Rp)</label>
+              <input id="opsCost" type="number" min="0" value="50000" oninput="recalc()" />
             </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="simTargetUntung">
-              <span>Target Margin / Untung Bersih</span>
-              <span class="segmented" id="marginModeToggle">
-                <button type="button" data-mode="pct" class="active">% Margin</button>
-                <button type="button" data-mode="rp">Nominal Rp</button>
-              </span>
-            </label>
-            <div class="input-group">
-              <span class="input-addon left" id="targetUntungPrefix">%</span>
-              <input type="number" id="simTargetUntung" class="form-control has-left" min="0" step="0.5" value="25" />
-            </div>
-          </div>
-
-          <div class="grid-2-equal">
-            <div class="form-group">
-              <label class="form-label" for="simDiskon">Rencana Diskon Coret (%)</label>
-              <div class="input-group">
-                <input type="number" id="simDiskon" class="form-control has-right" min="0" max="90" step="1" value="10" />
-                <span class="input-addon right">%</span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="simVoucher">Voucher Toko / Promo (Rp)</label>
-              <div class="input-group">
-                <span class="input-addon left">Rp</span>
-                <input type="number" id="simVoucher" class="form-control has-left" min="0" step="500" value="0" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2-equal">
-            <div class="form-group">
-              <label class="form-label" for="simAdmin">Biaya Admin / Komisi (%)</label>
-              <div class="input-group">
-                <input type="number" id="simAdmin" class="form-control has-right" min="0" max="80" step="0.1" value="6.5" />
-                <span class="input-addon right">%</span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="simLayanan">Layanan / Gratis Ongkir / Cashback (%)</label>
-              <div class="input-group">
-                <input type="number" id="simLayanan" class="form-control has-right" min="0" max="80" step="0.1" value="4.0" />
-                <span class="input-addon right">%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2-equal">
-            <div class="form-group">
-              <label class="form-label" for="simAffiliate">Biaya Iklan / Affiliate (%)</label>
-              <div class="input-group">
-                <input type="number" id="simAffiliate" class="form-control has-right" min="0" max="80" step="0.1" value="5.0" />
-                <span class="input-addon right">%</span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="simProses">Biaya Proses Pesanan Tetap (Rp)</label>
-              <div class="input-group">
-                <span class="input-addon left">Rp</span>
-                <input type="number" id="simProses" class="form-control has-left" min="0" step="100" value="1250" />
-              </div>
-            </div>
-          </div>
-
-          <div class="info-box">
-            <strong>Margin vs Markup (Jangan Salah Hitung!):</strong><br />
-            • <strong>Margin</strong> dihitung dari <em>Harga Jual</em>. Contoh: ingin untung 25% dari harga jual Rp 20.000 = Rp 5.000.<br />
-            • <strong>Markup</strong> dihitung dari <em>Modal</em>. Jika kamu hanya mengalikan modal dengan 1,25 lalu dipotong biaya admin marketplace 15%, laba bersihmu langsung tergerus!
           </div>
         </div>
 
-        <!-- Kolom Kanan: Output Rekomendasi Harga & Rincian -->
         <div class="card">
-          <div class="card-header">
+          <div class="toolbar">
             <div>
-              <h2 class="card-title">📊 Hasil Simulasi Real-Time</h2>
-              <p class="card-desc">Platform aktif: <strong id="activePlatformLabel" class="text-gold">Shopee</strong></p>
+              <h2>🧂 Bahan Baku / Komponen Modal</h2>
+              <p class="desc" style="margin-bottom:0;">Tambah baris manual atau Import file CSV (kolom: Nama,Harga,Jumlah).</p>
             </div>
-            <span id="profitStatusBadge" class="status-badge status-safe">● AMAN</span>
-          </div>
-
-          <div class="grid-2-equal" style="margin-bottom: 12px;">
-            <div class="kpi-card gold highlight">
-              <div class="kpi-label">Rekomendasi Harga Jual Normal</div>
-              <div class="kpi-value text-gold" id="outHargaNormal">Rp 0</div>
-              <div class="kpi-sub">Sebelum diskon coret</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Harga Setelah Diskon</div>
-              <div class="kpi-value text-emerald" id="outHargaDiskon">Rp 0</div>
-              <div class="kpi-sub" id="outDiskonDesc">Yang dibayar pembeli</div>
+            <div class="btn-group no-print">
+              <button class="btn btn-outline btn-sm" onclick="downloadTemplateCSV()">⬇ Template CSV</button>
+              <button class="btn btn-gold btn-sm" onclick="document.getElementById('csvFileInput').click()">⬆ Import CSV</button>
+              <input id="csvFileInput" type="file" accept=".csv" style="display:none" onchange="handleImportCSV(event)" />
+              <button class="btn btn-primary btn-sm" onclick="addIngredientRow()">+ Tambah Baris</button>
             </div>
           </div>
-
-          <div class="grid-2-equal" style="margin-bottom: 8px;">
-            <div class="kpi-card">
-              <div class="kpi-label">Dana Bersih Masuk (Settlement)</div>
-              <div class="kpi-value" id="outSettlement">Rp 0</div>
-              <div class="kpi-sub">Setelah semua potongan</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">Laba Bersih per Pcs</div>
-              <div class="kpi-value text-emerald" id="outLabaBersih">Rp 0</div>
-              <div class="kpi-sub" id="outMarginAktual">Margin aktual: 0%</div>
-            </div>
-          </div>
-
-          <ul class="breakdown-list">
-            <li>
-              <span>Total Modal (HPP + Packing Tambahan)</span>
-              <span class="font-bold" id="outModalTotal">Rp 0</span>
-            </li>
-            <li>
-              <span>Potongan Admin / Komisi (<span id="lblPctAdmin">0</span>%)</span>
-              <span class="text-danger" id="outPotAdmin">- Rp 0</span>
-            </li>
-            <li>
-              <span>Potongan Layanan / Ongkir / Cashback (<span id="lblPctLayanan">0</span>%)</span>
-              <span class="text-danger" id="outPotLayanan">- Rp 0</span>
-            </li>
-            <li>
-              <span>Biaya Iklan / Affiliate (<span id="lblPctAffiliate">0</span>%)</span>
-              <span class="text-danger" id="outPotAffiliate">- Rp 0</span>
-            </li>
-            <li>
-              <span>Voucher Toko / Promo</span>
-              <span class="text-danger" id="outPotVoucher">- Rp 0</span>
-            </li>
-            <li>
-              <span>Biaya Proses Pesanan Tetap</span>
-              <span class="text-danger" id="outPotProses">- Rp 0</span>
-            </li>
-            <li class="total-row">
-              <span>Total Potongan Marketplace &amp; Promo</span>
-              <span id="outTotalPotongan">- Rp 0</span>
-            </li>
-          </ul>
-
-          <div class="action-row no-print">
-            <button type="button" class="btn btn-primary" id="btnSimpanProduk">
-              💾 Simpan ke Daftar Produk
-            </button>
-            <button type="button" class="btn btn-outline" id="btnPrintPdf">
-              🖨️ Cetak / Export PDF
-            </button>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:38%">Nama Bahan</th>
+                  <th style="width:24%">Harga Satuan (Rp)</th>
+                  <th style="width:14%">Jumlah</th>
+                  <th style="width:16%" class="num">Subtotal</th>
+                  <th style="width:8%">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ingredientsBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      <!-- Tabel Perbandingan Lintas Platform -->
-      <div class="card" style="margin-top: 18px;">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">⚖️ Perbandingan Otomatis Lintas Platform</h2>
-            <p class="card-desc">Menggunakan HPP, biaya packing, diskon, dan target untung yang sama di semua platform.</p>
+      <div>
+        <div class="card">
+          <h2>🔥 Ringkasan Modal (HPP)</h2>
+          <p class="desc">Otomatis terhitung setiap kali kamu mengubah angka.</p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="k-label">Total Modal Batch</div>
+              <div class="k-val" id="kpiTotalBatch">Rp 0</div>
+              <div class="k-sub" id="kpiBatchSub">Untuk 0 pcs / porsi</div>
+            </div>
+            <div class="kpi highlight">
+              <div class="k-label">HPP per Pcs / Porsi</div>
+              <div class="k-val" id="kpiHppUnit">Rp 0</div>
+              <div class="k-sub">Modal dasar produksi</div>
+            </div>
+          </div>
+          <div class="summary-row"><span>Total Bahan Baku (1 Batch)</span><strong id="sumBahan">Rp 0</strong></div>
+          <div class="summary-row"><span>Total Kemasan (1 Batch)</span><strong id="sumKemasan">Rp 0</strong></div>
+          <div class="summary-row"><span>Tenaga Kerja & Operasional</span><strong id="sumOps">Rp 0</strong></div>
+          <div style="margin-top:14px;" class="no-print">
+            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="switchTab(2)">Lanjut ke Harga Jual & Marketplace →</button>
           </div>
         </div>
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Platform</th>
-                <th class="text-right">Total Fee (%)</th>
-                <th class="text-right">Biaya Tetap</th>
-                <th class="text-right">Harga Jual Normal</th>
-                <th class="text-right">Harga Setelah Diskon</th>
-                <th class="text-right">Dana Masuk</th>
-                <th class="text-right">Laba Bersih</th>
-              </tr>
-            </thead>
-            <tbody id="compareTableBody"></tbody>
-          </table>
+
+        <div class="card">
+          <h2>🏆 Top 3 Kontributor Biaya</h2>
+          <p class="desc">3 bahan baku dengan porsi biaya terbesar dalam 1 batch.</p>
+          <div class="top3-list" id="top3Container"></div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- =================================================================
-         TAB 3: DAFTAR PRODUK TERSIMPAN
-         ================================================================= -->
-    <section id="tab-daftar" class="tab-panel">
+  <!-- TAB 2: HARGA JUAL & MARKETPLACE -->
+  <section id="tab2" class="tab-panel">
+    <div class="grid-2">
       <div class="card">
-        <div class="card-header">
+        <h2>🏷️ Simulasi Harga Jual & Potongan Platform</h2>
+        <p class="desc">Sesuaikan preset biaya admin marketplace, promo/diskon, dan target untung.</p>
+        <div class="form-row">
           <div>
-            <h2 class="card-title">📦 Daftar Produk Tersimpan</h2>
-            <p class="card-desc">Data tersimpan aman di perangkat kamu (localStorage) tanpa perlu login atau database.</p>
+            <label for="platformSelect">Pilih Preset Platform</label>
+            <select id="platformSelect" onchange="applyPlatformPreset()">
+              <option value="offline">Offline / WhatsApp (0%)</option>
+              <option value="shopee" selected>Shopee (Admin ~8% + Gratis Ongkir ~4%)</option>
+              <option value="tiktok">TikTok Shop / Tokopedia (Admin ~6.5% + Promo ~3%)</option>
+              <option value="gofood">GoFood (Komisi ~20%)</option>
+              <option value="grabfood">GrabFood (Komisi ~20%)</option>
+            </select>
           </div>
-          <div class="action-row no-print" style="margin-top: 0;">
-            <button type="button" class="btn btn-gold btn-sm" id="btnExportCsv">📥 Export CSV</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" id="btnHapusSemua">🗑️ Hapus Semua</button>
+          <div>
+            <label for="hppOverride">HPP per Unit (Otomatis dari Tab 1)</label>
+            <input id="hppOverride" type="number" min="0" oninput="recalcPricing()" />
           </div>
         </div>
-
-        <div class="form-group no-print" style="max-width: 380px;">
-          <input type="search" id="searchProduk" class="form-control" placeholder="🔍 Cari nama produk atau platform..." />
+        <div class="form-row-3">
+          <div>
+            <label for="adminPct">Biaya Admin/Komisi (%)</label>
+            <input id="adminPct" type="number" min="0" max="80" step="0.1" value="8" oninput="recalcPricing()" />
+          </div>
+          <div>
+            <label for="promoPct">Biaya Layanan/Promo (%)</label>
+            <input id="promoPct" type="number" min="0" max="50" step="0.1" value="4" oninput="recalcPricing()" />
+          </div>
+          <div>
+            <label for="fixedFee">Biaya Tetap per Order (Rp)</label>
+            <input id="fixedFee" type="number" min="0" value="1250" oninput="recalcPricing()" />
+          </div>
         </div>
-
-        <div class="table-responsive">
-          <table>
-            <thead>
-              <tr>
-                <th>Nama Produk</th>
-                <th>Platform</th>
-                <th class="text-right">HPP + Packing</th>
-                <th class="text-right">Harga Jual Normal</th>
-                <th class="text-right">Harga Diskon</th>
-                <th class="text-right">Laba Bersih</th>
-                <th class="text-center no-print">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="savedProductsBody"></tbody>
-          </table>
+        <div class="form-row">
+          <div>
+            <label for="discountPct">Diskon Coret untuk Pembeli (%)</label>
+            <input id="discountPct" type="number" min="0" max="80" step="0.5" value="0" oninput="recalcPricing()" />
+          </div>
+          <div>
+            <label for="targetMargin">Target Untung Bersih (%)</label>
+            <input id="targetMargin" type="number" min="0" max="90" step="1" value="25" oninput="recalcPricing()" />
+          </div>
+        </div>
+        <div class="btn-group no-print" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="saveProduct()">💾 Simpan Produk</button>
+          <button class="btn btn-gold" onclick="exportExcelReport()">📊 Export Laporan Excel (.xls)</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ Cetak / PDF</button>
         </div>
       </div>
-    </section>
 
-    <footer class="app-footer">
-      &copy; 2026 <strong>Tsalits Digital Store</strong> • Kalkulator HPP &amp; Harga Jual UMKM • Semua perhitungan berjalan lokal di browser kamu.
-    </footer>
-  </div>
+      <div class="card">
+        <h2>📈 Hasil Analisis Margin</h2>
+        <p class="desc">Harga jual yang disarankan agar target untung bersih tercapai setelah potongan.</p>
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <div class="k-label">Rekomendasi Harga Jual</div>
+            <div class="k-val" id="resHargaJual">Rp 0</div>
+            <div class="k-sub" id="resStatusWrap"><span class="status status-ok">Aman</span></div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Untung Bersih / Pcs</div>
+            <div class="k-val" id="resUntung">Rp 0</div>
+            <div class="k-sub" id="resMarginAktual">Margin aktual: 0%</div>
+          </div>
+        </div>
+        <div class="summary-row"><span>HPP per Pcs</span><strong id="detHpp">Rp 0</strong></div>
+        <div class="summary-row"><span>Total Potongan Platform + Diskon</span><strong id="detPotongan">Rp 0</strong></div>
+        <div class="summary-row"><span>Pendapatan Bersih Diterima</span><strong id="detNetto">Rp 0</strong></div>
+      </div>
+    </div>
 
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer"></div>
-
-  <script>
-    (function () {
-      "use strict";
-
-      /* =================================================================
-         CONSTANTS & STATE
-         ================================================================= */
-      const STORAGE_KEY = "tsalits_hpp_produk_tersimpan_v1";
-
-      const PLATFORM_PRESETS = {
-        shopee: {
-          name: "Shopee",
-          admin: 6.5,
-          layanan: 4.0,
-          affiliate: 5.0,
-          proses: 1250
-        },
-        tiktok: {
-          name: "TikTok Shop",
-          admin: 6.5,
-          layanan: 4.0,
-          affiliate: 5.0,
-          proses: 1250
-        },
-        gofood: {
-          name: "GoFood",
-          admin: 20.0,
-          layanan: 5.0,
-          affiliate: 0.0,
-          proses: 1000
-        },
-        grabfood: {
-          name: "GrabFood",
-          admin: 20.0,
-          layanan: 5.0,
-          affiliate: 0.0,
-          proses: 1000
-        },
-        offline: {
-          name: "Offline / Custom",
-          admin: 0.0,
-          layanan: 0.0,
-          affiliate: 0.0,
-          proses: 0
-        }
-      };
-
-      const state = {
-        opsMode: "batch", // 'batch' | 'pcs'
-        marginMode: "pct", // 'pct' | 'rp'
-        activePlatform: "shopee",
-        bahanRows: [
-          { id: 1, nama: "Beras Pulen", harga: 15000, qty: 2 },
-          { id: 2, nama: "Dada Ayam Fillet", harga: 45000, qty: 2 },
-          { id: 3, nama: "Bumbu & Saus Teriyaki", harga: 25000, qty: 1 },
-          { id: 4, nama: "Sayuran & Garnish", harga: 15000, qty: 1 }
-        ],
-        nextBahanId: 5,
-        savedProducts: []
-      };
-
-      /* =================================================================
-         HELPERS
-         ================================================================= */
-      function formatRupiah(num) {
-        const value = Math.round(Number(num) || 0);
-        const prefix = value < 0 ? "-Rp " : "Rp ";
-        return prefix + Math.abs(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      }
-
-      function numVal(id) {
-        const el = document.getElementById(id);
-        const v = parseFloat(el ? el.value : 0);
-        return isNaN(v) ? 0 : v;
-      }
-
-      function showToast(message, isError = false) {
-        const container = document.getElementById("toastContainer");
-        const toast = document.createElement("div");
-        toast.className = "toast" + (isError ? " error" : "");
-        toast.textContent = message;
-        container.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = "0";
-          toast.style.transform = "translateX(20px)";
-          setTimeout(() => toast.remove(), 250);
-        }, 3000);
-      }
-
-      function loadSavedProducts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          state.savedProducts = raw ? JSON.parse(raw) : [];
-        } catch (err) {
-          state.savedProducts = [];
-        }
-        renderSavedProducts();
-      }
-
-      function persistSavedProducts() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedProducts));
-        } catch (err) {
-          showToast("Gagal menyimpan ke browser (penyimpanan penuh).", true);
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      /* =================================================================
-         TAB NAVIGATION
-         ================================================================= */
-      function switchTab(tabId) {
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.tab === tabId);
-        });
-        document.querySelectorAll(".tab-panel").forEach((panel) => {
-          panel.classList.toggle("active", panel.id === tabId);
-        });
-      }
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      /* =================================================================
-         TAB 1: KALKULATOR HPP
-         ================================================================= */
-      function renderBahanTable() {
-        const tbody = document.getElementById("bahanTableBody");
-        tbody.innerHTML = "";
-        state.bahanRows.forEach((row) => {
-          const subtotal = (Number(row.harga) || 0) * (Number(row.qty) || 0);
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>
-              <input type="text" class="form-control" value="${escapeHtml(row.nama)}" placeholder="Nama bahan" data-id="${row.id}" data-field="nama" />
-            </td>
-            <td>
-              <input type="number" class="form-control" min="0" step="100" value="${row.harga}" data-id="${row.id}" data-field="harga" />
-            </td>
-            <td>
-              <input type="number" class="form-control" min="0" step="0.1" value="${row.qty}" data-id="${row.id}" data-field="qty" />
-            </td>
-            <td class="text-right font-bold text-emerald" data-subtotal="${row.id}">${formatRupiah(subtotal)}</td>
-            <td class="text-center">
-              <button type="button" class="btn btn-danger-soft" title="Hapus baris" data-delete-id="${row.id}">✕</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-        calculateHpp();
-      }
-
-      document.getElementById("bahanTableBody").addEventListener("input", (e) => {
-        const id = Number(e.target.dataset.id);
-        const field = e.target.dataset.field;
-        if (!id || !field) return;
-        const row = state.bahanRows.find((r) => r.id === id);
-        if (!row) return;
-        row[field] = field === "nama" ? e.target.value : (parseFloat(e.target.value) || 0);
-        const subEl = document.querySelector(`[data-subtotal="${id}"]`);
-        if (subEl) {
-          subEl.textContent = formatRupiah((Number(row.harga) || 0) * (Number(row.qty) || 0));
-        }
-        calculateHpp();
-      });
-
-      document.getElementById("bahanTableBody").addEventListener("click", (e) => {
-        const delId = Number(e.target.dataset.deleteId);
-        if (!delId) return;
-        if (state.bahanRows.length <= 1) {
-          showToast("Minimal harus ada 1 baris bahan baku.", true);
-          return;
-        }
-        state.bahanRows = state.bahanRows.filter((r) => r.id !== delId);
-        renderBahanTable();
-      });
-
-      document.getElementById("btnTambahBahan").addEventListener("click", () => {
-        state.bahanRows.push({
-          id: state.nextBahanId++,
-          nama: "",
-          harga: 0,
-          qty: 1
-        });
-        renderBahanTable();
-      });
-
-      document.querySelectorAll("#opsModeToggle button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.opsMode = btn.dataset.mode;
-          document.querySelectorAll("#opsModeToggle button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          calculateHpp();
-        });
-      });
-
-      ["hppNamaProduk", "hppJumlahBatch", "hppKemasanPerPcs", "hppOperasional"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", calculateHpp);
-      });
-
-      function calculateHpp() {
-        const batchQty = Math.max(1, numVal("hppJumlahBatch"));
-        const kemasanPerPcs = Math.max(0, numVal("hppKemasanPerPcs"));
-        const opsInput = Math.max(0, numVal("hppOperasional"));
-
-        const totalBahan = state.bahanRows.reduce((sum, r) => sum + ((Number(r.harga) || 0) * (Number(r.qty) || 0)), 0);
-        const totalKemasan = kemasanPerPcs * batchQty;
-        const totalOps = state.opsMode === "batch" ? opsInput : opsInput * batchQty;
-
-        const totalModalBatch = totalBahan + totalKemasan + totalOps;
-        const hppPerPcs = totalModalBatch / batchQty;
-
-        document.getElementById("outTotalBahan").textContent = formatRupiah(totalBahan);
-        document.getElementById("outTotalKemasan").textContent = formatRupiah(totalKemasan);
-        document.getElementById("outTotalOps").textContent = formatRupiah(totalOps);
-        document.getElementById("outTotalModalBatch").textContent = formatRupiah(totalModalBatch);
-        document.getElementById("outBatchDesc").textContent = `Untuk ${batchQty} pcs / porsi`;
-        document.getElementById("outHppPerPcs").textContent = formatRupiah(hppPerPcs);
-        document.getElementById("outHppPerPcsRow").textContent = formatRupiah(hppPerPcs);
-
-        return { hppPerPcs: Math.round(hppPerPcs), nama: document.getElementById("hppNamaProduk").value.trim() };
-      }
-
-      document.getElementById("btnGunakanHpp").addEventListener("click", () => {
-        const { hppPerPcs, nama } = calculateHpp();
-        if (nama) {
-          document.getElementById("simNamaProduk").value = nama;
-        }
-        document.getElementById("simHpp").value = hppPerPcs;
-        calculatePricing();
-        switchTab("tab-harga");
-        showToast(`HPP ${formatRupiah(hppPerPcs)} berhasil diterapkan ke simulasi!`);
-      });
-
-      /* =================================================================
-         TAB 2: HARGA JUAL & SIMULASI MARKETPLACE
-         ================================================================= */
-      document.querySelectorAll("#platformPresets .preset-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const key = btn.dataset.platform;
-          const preset = PLATFORM_PRESETS[key];
-          if (!preset) return;
-          state.activePlatform = key;
-          document.querySelectorAll("#platformPresets .preset-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-
-          document.getElementById("simAdmin").value = preset.admin;
-          document.getElementById("simLayanan").value = preset.layanan;
-          document.getElementById("simAffiliate").value = preset.affiliate;
-          document.getElementById("simProses").value = preset.proses;
-          document.getElementById("activePlatformLabel").textContent = preset.name;
-          calculatePricing();
-        });
-      });
-
-      document.querySelectorAll("#marginModeToggle button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.marginMode = btn.dataset.mode;
-          document.querySelectorAll("#marginModeToggle button").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const prefix = document.getElementById("targetUntungPrefix");
-          const input = document.getElementById("simTargetUntung");
-          if (state.marginMode === "pct") {
-            prefix.textContent = "%";
-            input.value = 25;
-            input.step = "0.5";
-          } else {
-            prefix.textContent = "Rp";
-            input.value = 5000;
-            input.step = "500";
-          }
-          calculatePricing();
-        });
-      });
-
-      [
-        "simNamaProduk", "simHpp", "simPacking", "simTargetUntung",
-        "simDiskon", "simVoucher", "simAdmin", "simLayanan",
-        "simAffiliate", "simProses"
-      ].forEach((id) => {
-        document.getElementById(id).addEventListener("input", calculatePricing);
-      });
-
-      function computePriceForPlatform(params) {
-        const {
-          hpp, packing, targetVal, marginMode,
-          diskonPct, voucherRp, adminPct, layananPct,
-          affiliatePct, prosesRp
-        } = params;
-
-        const modalTotal = hpp + packing;
-        const totalFeePct = (adminPct + layananPct + affiliatePct) / 100;
-        const diskonFrac = Math.min(0.9, Math.max(0, diskonPct / 100));
-
-        let hargaSetelahDiskon = 0;
-
-        if (marginMode === "pct") {
-          const marginFrac = Math.max(0, targetVal / 100);
-          const denom = 1 - totalFeePct - marginFrac;
-          if (denom > 0.01) {
-            hargaSetelahDiskon = (modalTotal + prosesRp + voucherRp) / denom;
-          } else {
-            hargaSetelahDiskon = 0;
-          }
-        } else {
-          const denom = 1 - totalFeePct;
-          if (denom > 0.01) {
-            hargaSetelahDiskon = (modalTotal + prosesRp + voucherRp + targetVal) / denom;
-          } else {
-            hargaSetelahDiskon = 0;
-          }
-        }
-
-        // Pembulatan ke atas ke kelipatan Rp 100 agar rapi & aman
-        hargaSetelahDiskon = hargaSetelahDiskon > 0 ? Math.ceil(hargaSetelahDiskon / 100) * 100 : 0;
-        const hargaNormal = diskonFrac < 1 && hargaSetelahDiskon > 0
-          ? Math.ceil((hargaSetelahDiskon / (1 - diskonFrac)) / 100) * 100
-          : hargaSetelahDiskon;
-
-        const potAdmin = hargaSetelahDiskon * (adminPct / 100);
-        const potLayanan = hargaSetelahDiskon * (layananPct / 100);
-        const potAffiliate = hargaSetelahDiskon * (affiliatePct / 100);
-        const totalPotongan = potAdmin + potLayanan + potAffiliate + voucherRp + prosesRp;
-
-        const settlement = hargaSetelahDiskon - totalPotongan;
-        const labaBersih = settlement - modalTotal;
-        const marginAktual = hargaSetelahDiskon > 0 ? (labaBersih / hargaSetelahDiskon) * 100 : 0;
-
-        return {
-          modalTotal,
-          hargaNormal,
-          hargaSetelahDiskon,
-          potAdmin,
-          potLayanan,
-          potAffiliate,
-          voucherRp,
-          prosesRp,
-          totalPotongan,
-          settlement,
-          labaBersih,
-          marginAktual
-        };
-      }
-
-      function calculatePricing() {
-        const params = {
-          hpp: Math.max(0, numVal("simHpp")),
-          packing: Math.max(0, numVal("simPacking")),
-          targetVal: Math.max(0, numVal("simTargetUntung")),
-          marginMode: state.marginMode,
-          diskonPct: Math.min(90, Math.max(0, numVal("simDiskon"))),
-          voucherRp: Math.max(0, numVal("simVoucher")),
-          adminPct: Math.max(0, numVal("simAdmin")),
-          layananPct: Math.max(0, numVal("simLayanan")),
-          affiliatePct: Math.max(0, numVal("simAffiliate")),
-          prosesRp: Math.max(0, numVal("simProses"))
-        };
-
-        const res = computePriceForPlatform(params);
-
-        document.getElementById("outHargaNormal").textContent = formatRupiah(res.hargaNormal);
-        document.getElementById("outHargaDiskon").textContent = formatRupiah(res.hargaSetelahDiskon);
-        document.getElementById("outDiskonDesc").textContent =
-          params.diskonPct > 0 ? `Setelah diskon coret ${params.diskonPct}%` : "Tanpa diskon coret";
-
-        document.getElementById("outSettlement").textContent = formatRupiah(res.settlement);
-        document.getElementById("outLabaBersih").textContent = formatRupiah(res.labaBersih);
-        document.getElementById("outMarginAktual").textContent = `Margin aktual: ${res.marginAktual.toFixed(1)}%`;
-
-        document.getElementById("outModalTotal").textContent = formatRupiah(res.modalTotal);
-        document.getElementById("lblPctAdmin").textContent = params.adminPct;
-        document.getElementById("lblPctLayanan").textContent = params.layananPct;
-        document.getElementById("lblPctAffiliate").textContent = params.affiliatePct;
-
-        document.getElementById("outPotAdmin").textContent = "- " + formatRupiah(res.potAdmin);
-        document.getElementById("outPotLayanan").textContent = "- " + formatRupiah(res.potLayanan);
-        document.getElementById("outPotAffiliate").textContent = "- " + formatRupiah(res.potAffiliate);
-        document.getElementById("outPotVoucher").textContent = "- " + formatRupiah(res.voucherRp);
-        document.getElementById("outPotProses").textContent = "- " + formatRupiah(res.prosesRp);
-        document.getElementById("outTotalPotongan").textContent = "- " + formatRupiah(res.totalPotongan);
-
-        // Status Profitabilitas
-        const badge = document.getElementById("profitStatusBadge");
-        const labaEl = document.getElementById("outLabaBersih");
-        badge.className = "status-badge";
-        labaEl.className = "kpi-value";
-
-        if (res.labaBersih < 0 || res.hargaSetelahDiskon <= 0) {
-          badge.classList.add("status-danger");
-          badge.textContent = "▲ RUGI!";
-          labaEl.classList.add("text-danger");
-        } else if (res.marginAktual < 12) {
-          badge.classList.add("status-warn");
-          badge.textContent = "● TIPIS";
-          labaEl.classList.add("text-warn");
-        } else {
-          badge.classList.add("status-safe");
-          badge.textContent = "● AMAN";
-          labaEl.classList.add("text-emerald");
-        }
-
-        renderComparisonTable(params);
-        return { params, res };
-      }
-
-      function renderComparisonTable(baseParams) {
-        const tbody = document.getElementById("compareTableBody");
-        tbody.innerHTML = "";
-        const keys = ["shopee", "tiktok", "gofood", "offline"];
-
-        keys.forEach((key) => {
-          const p = PLATFORM_PRESETS[key];
-          const res = computePriceForPlatform({
-            ...baseParams,
-            adminPct: p.admin,
-            layananPct: p.layanan,
-            affiliatePct: p.affiliate,
-            prosesRp: p.proses
-          });
-          const totalPct = p.admin + p.layanan + p.affiliate;
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td class="font-bold">${escapeHtml(p.name)}</td>
-            <td class="text-right">${totalPct.toFixed(1)}%</td>
-            <td class="text-right">${formatRupiah(p.proses)}</td>
-            <td class="text-right font-bold text-gold">${formatRupiah(res.hargaNormal)}</td>
-            <td class="text-right">${formatRupiah(res.hargaSetelahDiskon)}</td>
-            <td class="text-right">${formatRupiah(res.settlement)}</td>
-            <td class="text-right font-bold ${res.labaBersih < 0 ? "text-danger" : "text-emerald"}">
-              ${formatRupiah(res.labaBersih)} <small style="opacity:.75">(${res.marginAktual.toFixed(1)}%)</small>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
-
-      document.getElementById("btnSimpanProduk").addEventListener("click", () => {
-        const nama = document.getElementById("simNamaProduk").value.trim() || "Produk Tanpa Nama";
-        const { res } = calculatePricing();
-        const platformName = PLATFORM_PRESETS[state.activePlatform]
-          ? PLATFORM_PRESETS[state.activePlatform].name
-          : "Custom";
-
-        const item = {
-          id: Date.now(),
-          nama,
-          platform: platformName,
-          modalTotal: Math.round(res.modalTotal),
-          hargaNormal: Math.round(res.hargaNormal),
-          hargaDiskon: Math.round(res.hargaSetelahDiskon),
-          labaBersih: Math.round(res.labaBersih),
-          marginAktual: Number(res.marginAktual.toFixed(1)),
-          tanggal: new Date().toLocaleDateString("id-ID")
-        };
-
-        state.savedProducts.unshift(item);
-        persistSavedProducts();
-        renderSavedProducts();
-        showToast(`"${nama}" berhasil disimpan ke Daftar Produk.`);
-      });
-
-      document.getElementById("btnPrintPdf").addEventListener("click", () => {
-        window.print();
-      });
-
-      /* =================================================================
-         TAB 3: DAFTAR PRODUK TERSIMPAN
-         ================================================================= */
-      function renderSavedProducts() {
-        const tbody = document.getElementById("savedProductsBody");
-        const query = (document.getElementById("searchProduk").value || "").toLowerCase().trim();
-        document.getElementById("savedCountBadge").textContent = state.savedProducts.length;
-
-        const filtered = state.savedProducts.filter((item) =>
-          item.nama.toLowerCase().includes(query) ||
-          item.platform.toLowerCase().includes(query)
-        );
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = `
+    <div class="card">
+      <h2>🔄 Perbandingan Harga Jual Lintas Platform</h2>
+      <p class="desc">Simulasi otomatis harga ideal untuk semua channel dengan target untung bersih yang sama.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
             <tr>
-              <td colspan="7">
-                <div class="empty-state">
-                  <div class="icon">📭</div>
-                  <p>Belum ada produk tersimpan${query ? " yang cocok dengan pencarian." : ". Simpan simulasi dari Tab 2 untuk melihatnya di sini."}</p>
-                </div>
-              </td>
+              <th>Platform</th>
+              <th class="num">Total Fee (%)</th>
+              <th class="num">Biaya Tetap</th>
+              <th class="num">Rekomendasi Harga Jual</th>
+              <th class="num">Potongan</th>
+              <th class="num">Untung Bersih</th>
             </tr>
-          `;
-          return;
-        }
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-        tbody.innerHTML = "";
-        filtered.forEach((item) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>
-              <div class="font-bold">${escapeHtml(item.nama)}</div>
-              <small class="text-muted">${escapeHtml(item.tanggal)}</small>
-            </td>
-            <td><span class="store-badge">${escapeHtml(item.platform)}</span></td>
-            <td class="text-right">${formatRupiah(item.modalTotal)}</td>
-            <td class="text-right font-bold text-gold">${formatRupiah(item.hargaNormal)}</td>
-            <td class="text-right">${formatRupiah(item.hargaDiskon)}</td>
-            <td class="text-right font-bold ${item.labaBersih < 0 ? "text-danger" : "text-emerald"}">
-              ${formatRupiah(item.labaBersih)} <small style="opacity:.75">(${item.marginAktual}%)</small>
-            </td>
-            <td class="text-center no-print">
-              <button type="button" class="btn btn-danger-soft" data-remove-saved="${item.id}">Hapus</button>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
+  <!-- TAB 3: DAFTAR PRODUK TERSIMPAN -->
+  <section id="tab3" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2>📚 Daftar Produk Tersimpan</h2>
+          <p class="desc" style="margin-bottom:0;">Data tersimpan di localStorage browser perangkat ini.</p>
+        </div>
+        <div class="btn-group no-print">
+          <button class="btn btn-gold btn-sm" onclick="exportSavedCSV()">⬇ Export CSV</button>
+          <button class="btn btn-danger btn-sm" onclick="clearAllSaved()">🗑️ Hapus Semua</button>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;">
+        <input id="searchSaved" type="text" placeholder="Cari nama produk atau platform..." oninput="renderSaved()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama Produk</th>
+              <th>Platform</th>
+              <th class="num">HPP</th>
+              <th class="num">Harga Jual</th>
+              <th class="num">Untung Bersih</th>
+              <th class="num">Margin</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="savedBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const PRESETS = {
+    offline:  { name: 'Offline / WhatsApp', admin: 0, promo: 0, fixed: 0 },
+    shopee:   { name: 'Shopee', admin: 8, promo: 4, fixed: 1250 },
+    tiktok:   { name: 'TikTok Shop', admin: 6.5, promo: 3, fixed: 0 },
+    gofood:   { name: 'GoFood', admin: 20, promo: 0, fixed: 0 },
+    grabfood: { name: 'GrabFood', admin: 20, promo: 0, fixed: 0 }
+  };
+
+  let ingredients = [
+    { name: 'Beras Pulen (2 kg)', price: 15000, qty: 2 },
+    { name: 'Daging Ayam Fillet (1 kg)', price: 55000, qty: 1 },
+    { name: 'Saus Teriyaki & Bumbu', price: 25000, qty: 1 },
+    { name: 'Sayuran & Wijen', price: 20000, qty: 1 },
+    { name: 'Minyak & Bawang', price: 30000, qty: 1 }
+  ];
+
+  const STORAGE_KEY = 'tsalits_hpp_products_v2';
+
+  function fmtRp(n) {
+    const val = Math.round(Number(n) || 0);
+    return 'Rp ' + val.toLocaleString('id-ID');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function switchTab(num) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === num - 1));
+    document.querySelectorAll('.tab-panel').forEach((p, i) => p.classList.toggle('active', i === num - 1));
+    if (num === 2) recalcPricing();
+    if (num === 3) renderSaved();
+  }
+
+  function renderIngredients() {
+    const tbody = document.getElementById('ingredientsBody');
+    tbody.innerHTML = '';
+    ingredients.forEach((item, idx) => {
+      const sub = (Number(item.price) || 0) * (Number(item.qty) || 0);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" value="${escapeHtml(item.name)}" oninput="updateIng(${idx},'name',this.value)" /></td>
+        <td><input type="number" min="0" value="${item.price}" oninput="updateIng(${idx},'price',this.value)" /></td>
+        <td><input type="number" min="0" step="0.1" value="${item.qty}" oninput="updateIng(${idx},'qty',this.value)" /></td>
+        <td class="num"><strong>${fmtRp(sub)}</strong></td>
+        <td class="no-print"><button class="btn btn-danger btn-sm" onclick="removeIng(${idx})">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function updateIng(idx, field, val) {
+    ingredients[idx][field] = field === 'name' ? val : Number(val) || 0;
+    recalc(false);
+  }
+
+  function addIngredientRow() {
+    ingredients.push({ name: 'Bahan Baru', price: 0, qty: 1 });
+    renderIngredients();
+    recalc(false);
+  }
+
+  function removeIng(idx) {
+    ingredients.splice(idx, 1);
+    renderIngredients();
+    recalc(false);
+  }
+
+  function getHppStats() {
+    const batchQty = Math.max(1, Number(document.getElementById('batchQty').value) || 1);
+    const packPerPcs = Math.max(0, Number(document.getElementById('packagingPerPcs').value) || 0);
+    const opsCost = Math.max(0, Number(document.getElementById('opsCost').value) || 0);
+    const sumBahan = ingredients.reduce((a, b) => a + (Number(b.price) || 0) * (Number(b.qty) || 0), 0);
+    const sumKemasan = packPerPcs * batchQty;
+    const totalBatch = sumBahan + sumKemasan + opsCost;
+    const hppUnit = totalBatch / batchQty;
+    return { batchQty, sumBahan, sumKemasan, opsCost, totalBatch, hppUnit };
+  }
+
+  function recalc(shouldRenderTable = true) {
+    if (shouldRenderTable) renderIngredients();
+    const s = getHppStats();
+    document.getElementById('sumBahan').textContent = fmtRp(s.sumBahan);
+    document.getElementById('sumKemasan').textContent = fmtRp(s.sumKemasan);
+    document.getElementById('sumOps').textContent = fmtRp(s.opsCost);
+    document.getElementById('kpiTotalBatch').textContent = fmtRp(s.totalBatch);
+    document.getElementById('kpiBatchSub').textContent = `Untuk ${s.batchQty} pcs / porsi`;
+    document.getElementById('kpiHppUnit').textContent = fmtRp(s.hppUnit);
+    document.getElementById('hppOverride').value = Math.round(s.hppUnit);
+
+    // Update subtotal cells without losing focus
+    const rows = document.querySelectorAll('#ingredientsBody tr');
+    rows.forEach((tr, idx) => {
+      if (ingredients[idx]) {
+        const sub = (Number(ingredients[idx].price) || 0) * (Number(ingredients[idx].qty) || 0);
+        tr.querySelector('td.num strong').textContent = fmtRp(sub);
       }
+    });
 
-      document.getElementById("searchProduk").addEventListener("input", renderSavedProducts);
+    renderTop3(s.sumBahan);
+    recalcPricing();
+  }
 
-      document.getElementById("savedProductsBody").addEventListener("click", (e) => {
-        const id = Number(e.target.dataset.removeSaved);
-        if (!id) return;
-        state.savedProducts = state.savedProducts.filter((item) => item.id !== id);
-        persistSavedProducts();
-        renderSavedProducts();
-        showToast("Produk dihapus dari daftar.");
-      });
+  function renderTop3(sumBahan) {
+    const wrap = document.getElementById('top3Container');
+    const ranked = ingredients
+      .map(i => ({ name: i.name || '(Tanpa nama)', sub: (Number(i.price)||0) * (Number(i.qty)||0) }))
+      .filter(i => i.sub > 0)
+      .sort((a, b) => b.sub - a.sub)
+      .slice(0, 3);
 
-      document.getElementById("btnHapusSemua").addEventListener("click", () => {
-        if (state.savedProducts.length === 0) return;
-        state.savedProducts = [];
-        persistSavedProducts();
-        renderSavedProducts();
-        showToast("Semua daftar produk telah dibersihkan.");
-      });
+    if (!ranked.length) {
+      wrap.innerHTML = '<div style="color:var(--muted);font-size:0.85rem;">Belum ada data biaya bahan baku.</div>';
+      return;
+    }
+    wrap.innerHTML = ranked.map((r, idx) => {
+      const pct = sumBahan > 0 ? (r.sub / sumBahan) * 100 : 0;
+      return `
+        <div class="top3-item">
+          <div class="top3-head">
+            <span>#${idx+1} ${escapeHtml(r.name)}</span>
+            <span>${fmtRp(r.sub)} (${pct.toFixed(1)}%)</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, pct)}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
 
-      document.getElementById("btnExportCsv").addEventListener("click", () => {
-        if (state.savedProducts.length === 0) {
-          showToast("Tidak ada data untuk diexport.", true);
-          return;
+  function downloadTemplateCSV() {
+    const csv = '\uFEFFNama Bahan,Harga Satuan,Jumlah\nBeras Pulen,15000,2\nAyam Fillet,55000,1\nSaus Teriyaki,25000,1\n';
+    downloadBlob(csv, 'template-bahan-hpp.csv', 'text/csv;charset=utf-8;');
+    showToast('Template CSV berhasil diunduh.');
+  }
+
+  function handleImportCSV(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const text = e.target.result;
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const imported = [];
+      lines.forEach((line, idx) => {
+        const delim = line.includes(';') ? ';' : ',';
+        const parts = line.split(delim).map(p => p.replace(/^"|"$/g, '').trim());
+        if (parts.length < 2) return;
+        const price = Number(parts[1].replace(/[^\d.-]/g, ''));
+        const qty = Number((parts[2] || '1').replace(/[^\d.-]/g, ''));
+        if (idx === 0 && isNaN(price)) return; // skip header
+        if (!isNaN(price)) {
+          imported.push({ name: parts[0] || 'Bahan', price: price || 0, qty: isNaN(qty) || qty <= 0 ? 1 : qty });
         }
-        const headers = ["Tanggal", "Nama Produk", "Platform", "HPP + Packing", "Harga Jual Normal", "Harga Setelah Diskon", "Laba Bersih", "Margin (%)"];
-        const rows = state.savedProducts.map((p) => [
-          `"${p.tanggal}"`,
-          `"${String(p.nama).replace(/"/g, '""')}"`,
-          `"${p.platform}"`,
-          p.modalTotal,
-          p.hargaNormal,
-          p.hargaDiskon,
-          p.labaBersih,
-          p.marginAktual
-        ]);
-        const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "Daftar_Harga_Jual_UMKM_Tsalits.csv";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showToast("File CSV berhasil diunduh.");
       });
+      if (imported.length) {
+        ingredients = imported;
+        recalc(true);
+        showToast(`${imported.length} baris bahan berhasil diimport dari CSV!`);
+      } else {
+        showToast('Format CSV tidak terbaca. Gunakan Template CSV.');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
 
-      /* =================================================================
-         INITIALIZATION
-         ================================================================= */
-      renderBahanTable();
-      calculatePricing();
-      loadSavedProducts();
-    })();
-  </script>
+  function applyPlatformPreset() {
+    const key = document.getElementById('platformSelect').value;
+    const p = PRESETS[key];
+    if (!p) return;
+    document.getElementById('adminPct').value = p.admin;
+    document.getElementById('promoPct').value = p.promo;
+    document.getElementById('fixedFee').value = p.fixed;
+    recalcPricing();
+  }
+
+  function calcPriceFor(hpp, adminPct, promoPct, fixedFee, discPct, targetMarginPct) {
+    const totalPct = (adminPct + promoPct + discPct + targetMarginPct) / 100;
+    const denom = Math.max(0.05, 1 - totalPct);
+    const price = Math.ceil((hpp + fixedFee) / denom / 500) * 500;
+    const feeTotal = price * ((adminPct + promoPct + discPct) / 100) + fixedFee;
+    const netto = price - feeTotal;
+    const profit = netto - hpp;
+    const marginAktual = price > 0 ? (profit / price) * 100 : 0;
+    return { price, feeTotal, netto, profit, marginAktual };
+  }
+
+  function recalcPricing() {
+    const hpp = Math.max(0, Number(document.getElementById('hppOverride').value) || 0);
+    const adminPct = Math.max(0, Number(document.getElementById('adminPct').value) || 0);
+    const promoPct = Math.max(0, Number(document.getElementById('promoPct').value) || 0);
+    const fixedFee = Math.max(0, Number(document.getElementById('fixedFee').value) || 0);
+    const discPct = Math.max(0, Number(document.getElementById('discountPct').value) || 0);
+    const targetMargin = Math.max(0, Number(document.getElementById('targetMargin').value) || 0);
+
+    const res = calcPriceFor(hpp, adminPct, promoPct, fixedFee, discPct, targetMargin);
+    document.getElementById('resHargaJual').textContent = fmtRp(res.price);
+    document.getElementById('resUntung').textContent = fmtRp(res.profit);
+    document.getElementById('resMarginAktual').textContent = `Margin aktual: ${res.marginAktual.toFixed(1)}%`;
+    document.getElementById('detHpp').textContent = fmtRp(hpp);
+    document.getElementById('detPotongan').textContent = fmtRp(res.feeTotal);
+    document.getElementById('detNetto').textContent = fmtRp(res.netto);
+
+    const sw = document.getElementById('resStatusWrap');
+    if (res.profit < 0) sw.innerHTML = '<span class="status status-bad">Rugi!</span>';
+    else if (res.marginAktual < 15) sw.innerHTML = '<span class="status status-warn">Margin Tipis</span>';
+    else sw.innerHTML = '<span class="status status-ok">Aman & Sehat</span>';
+
+    // Comparison table
+    const tbody = document.getElementById('compareBody');
+    tbody.innerHTML = '';
+    Object.values(PRESETS).forEach(p => {
+      const c = calcPriceFor(hpp, p.admin, p.promo, p.fixed, discPct, targetMargin);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${p.name}</strong></td>
+        <td class="num">${(p.admin + p.promo).toFixed(1)}%</td>
+        <td class="num">${fmtRp(p.fixed)}</td>
+        <td class="num"><strong>${fmtRp(c.price)}</strong></td>
+        <td class="num">${fmtRp(c.feeTotal)}</td>
+        <td class="num" style="color:#86efac;"><strong>${fmtRp(c.profit)}</strong></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch { return []; }
+  }
+
+  function saveProduct() {
+    const prodName = document.getElementById('prodName').value.trim() || 'Produk UMKM';
+    const platKey = document.getElementById('platformSelect').value;
+    const platName = PRESETS[platKey]?.name || platKey;
+    const hpp = Number(document.getElementById('hppOverride').value) || 0;
+    const adminPct = Number(document.getElementById('adminPct').value) || 0;
+    const promoPct = Number(document.getElementById('promoPct').value) || 0;
+    const fixedFee = Number(document.getElementById('fixedFee').value) || 0;
+    const discPct = Number(document.getElementById('discountPct').value) || 0;
+    const targetMargin = Number(document.getElementById('targetMargin').value) || 0;
+    const res = calcPriceFor(hpp, adminPct, promoPct, fixedFee, discPct, targetMargin);
+
+    const list = getSaved();
+    list.unshift({
+      id: Date.now(),
+      date: new Date().toLocaleDateString('id-ID'),
+      prodName, platName, hpp,
+      price: res.price, profit: res.profit, margin: res.marginAktual.toFixed(1)
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedCount();
+    showToast(`"${prodName}" berhasil disimpan!`);
+  }
+
+  function updateSavedCount() {
+    document.getElementById('savedCount').textContent = getSaved().length;
+  }
+
+  function renderSaved() {
+    const q = (document.getElementById('searchSaved').value || '').toLowerCase();
+    const list = getSaved().filter(x =>
+      x.prodName.toLowerCase().includes(q) || x.platName.toLowerCase().includes(q)
+    );
+    const tbody = document.getElementById('savedBody');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Belum ada produk tersimpan.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = list.map(x => `
+      <tr>
+        <td>${x.date}</td>
+        <td><strong>${escapeHtml(x.prodName)}</strong></td>
+        <td>${escapeHtml(x.platName)}</td>
+        <td class="num">${fmtRp(x.hpp)}</td>
+        <td class="num"><strong>${fmtRp(x.price)}</strong></td>
+        <td class="num" style="color:#86efac;">${fmtRp(x.profit)}</td>
+        <td class="num">${x.margin}%</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteSaved(${x.id})">Hapus</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function deleteSaved(id) {
+    const list = getSaved().filter(x => x.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    updateSavedCount();
+    renderSaved();
+  }
+
+  function clearAllSaved() {
+    if (!confirm('Hapus semua daftar produk tersimpan?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    updateSavedCount();
+    renderSaved();
+    showToast('Semua data tersimpan dihapus.');
+  }
+
+  function exportSavedCSV() {
+    const list = getSaved();
+    if (!list.length) return showToast('Belum ada data untuk diexport.');
+    const rows = ['Tanggal,Nama Produk,Platform,HPP,Harga Jual,Untung Bersih,Margin (%)'];
+    list.forEach(x => {
+      rows.push(`"${x.date}","${x.prodName}","${x.platName}",${Math.round(x.hpp)},${Math.round(x.price)},${Math.round(x.profit)},${x.margin}`);
+    });
+    downloadBlob('\uFEFF' + rows.join('\n'), 'daftar-produk-hpp.csv', 'text/csv;charset=utf-8;');
+    showToast('CSV berhasil diexport.');
+  }
+
+  function exportExcelReport() {
+    const prodName = document.getElementById('prodName').value.trim() || 'Produk UMKM';
+    const s = getHppStats();
+    const hpp = Number(document.getElementById('hppOverride').value) || 0;
+    const discPct = Number(document.getElementById('discountPct').value) || 0;
+    const targetMargin = Number(document.getElementById('targetMargin').value) || 0;
+
+    let ingRows = ingredients.map(i => {
+      const sub = (Number(i.price)||0) * (Number(i.qty)||0);
+      return `<tr><td>${escapeHtml(i.name)}</td><td>${i.price}</td><td>${i.qty}</td><td>${sub}</td></tr>`;
+    }).join('');
+
+    let compRows = Object.values(PRESETS).map(p => {
+      const c = calcPriceFor(hpp, p.admin, p.promo, p.fixed, discPct, targetMargin);
+      return `<tr><td>${p.name}</td><td>${(p.admin+p.promo).toFixed(1)}%</td><td>${p.fixed}</td><td>${c.price}</td><td>${Math.round(c.feeTotal)}</td><td>${Math.round(c.profit)}</td></tr>`;
+    }).join('');
+
+    const html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+      <head><meta charset="utf-8" /></head>
+      <body>
+        <h2>Laporan HPP & Harga Jual UMKM - ${escapeHtml(prodName)}</h2>
+        <table border="1" cellspacing="0" cellpadding="6">
+          <tr><td><b>Jumlah Hasil / Batch</b></td><td>${s.batchQty}</td></tr>
+          <tr><td><b>Total Bahan Baku</b></td><td>${Math.round(s.sumBahan)}</td></tr>
+          <tr><td><b>Total Kemasan</b></td><td>${Math.round(s.sumKemasan)}</td></tr>
+          <tr><td><b>Operasional & Tenaga Kerja</b></td><td>${Math.round(s.opsCost)}</td></tr>
+          <tr><td><b>Total Modal Batch</b></td><td><b>${Math.round(s.totalBatch)}</b></td></tr>
+          <tr><td><b>HPP per Unit</b></td><td><b>${Math.round(s.hppUnit)}</b></td></tr>
+        </table>
+        <br/>
+        <h3>Rincian Bahan Baku</h3>
+        <table border="1" cellspacing="0" cellpadding="6">
+          <tr><th>Nama Bahan</th><th>Harga Satuan</th><th>Jumlah</th><th>Subtotal</th></tr>
+          ${ingRows}
+        </table>
+        <br/>
+        <h3>Simulasi Harga Jual Lintas Platform (Target Untung ${targetMargin}%)</h3>
+        <table border="1" cellspacing="0" cellpadding="6">
+          <tr><th>Platform</th><th>Fee (%)</th><th>Biaya Tetap</th><th>Harga Jual</th><th>Potongan</th><th>Untung Bersih</th></tr>
+          ${compRows}
+        </table>
+      </body></html>
+    `;
+    downloadBlob(html, `Laporan_HPP_${prodName.replace(/\s+/g,'_')}.xls`, 'application/vnd.ms-excel;charset=utf-8;');
+    showToast('Laporan Excel (.xls) berhasil diunduh!');
+  }
+
+  function downloadBlob(content, filename, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // Init
+  recalc(true);
+  updateSavedCount();
+</script>
 </body>
 </html>
